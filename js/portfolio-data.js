@@ -20,7 +20,7 @@ window.PORTFOLIO_DATA = {
     // Placeholder contact details — update before publishing.
     email: "your.email@example.com",
     linkedin: "https://linkedin.com/in/your-profile",
-    github: "https://github.com/your-username",
+    github: "https://github.com/jakubTuME",
     // Drop your PDF into assets/cv/ and set the path, e.g. "assets/cv/Jakub-Tuchscher-CV.pdf".
     // While empty, the CV button links to the Background & CV section.
     cvUrl: "",
