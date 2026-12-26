@@ -13,3 +13,6 @@ ehthumbs.db
 *.bak
 *.swp
 *~
+
+# Local source exports (do not publish)
+linkedinprofile.pdf

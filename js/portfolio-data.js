@@ -4,22 +4,21 @@
  * This file uses a classic window global (instead of ES modules or fetch)
  * so you can double-click index.html directly in your browser over file://.
  *
- * Replace the placeholder email, links, sample projects, and timeline items
- * with your own details whenever you are ready.
+ * Valid diagramType values for projects without an image:
+ *   "ttail", "uav", "launcher", "landinggear"
+ *   (also available: "gearbox", "rover", "heatsink", "gripper")
  */
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Jakub Tuchscher",
     initials: "JT",
-    role: "B.Sc. Mechanical Engineering",
-    status: "Open to Internships & Engineering Roles",
-    headline: "Designing, analyzing, and building practical mechanical systems.",
-    // Replace with a concise 2-sentence bio covering your university, focus, and goals.
+    role: "B.Sc. Mechanical Engineering · TU Eindhoven",
+    status: "Aerospace Subteam @ Team Daedalus · TU/e",
+    headline: "Designing and manufacturing aerospace & mechanical systems.",
     summary:
-      "Mechanical engineering undergraduate focused on CAD assemblies, structural and thermal analysis, and hands-on prototyping. Documenting coursework, lab builds, and personal engineering projects from concept sketch to tested hardware.",
-    // Placeholder contact details — update before publishing.
-    email: "your.email@example.com",
-    linkedin: "https://linkedin.com/in/your-profile",
+      "B.Sc. Mechanical Engineering student at Eindhoven University of Technology (2024–2027). Mechanical Engineer on Team Daedalus's aerospace subteam and former landing-gear intern at AERO Vodochody AEROSPACE, focused on Siemens NX design and carbon fiber manufacturing.",
+    email: "jakub.tuchscher@gmail.com",
+    linkedin: "https://www.linkedin.com/in/jakubtuchscher",
     github: "https://github.com/jakubTuME",
     // Drop your PDF into assets/cv/ and set the path, e.g. "assets/cv/Jakub-Tuchscher-CV.pdf".
     // While empty, the CV button links to the Background & CV section.
@@ -29,118 +28,117 @@ window.PORTFOLIO_DATA = {
   // CAD-drawing-inspired metadata shown in the hero title block.
   titleBlock: [
     { label: "DEGREE", value: "B.Sc. Mechanical Engineering" },
-    { label: "FOCUS", value: "CAD, Analysis & Prototyping" },
-    { label: "CAD TOOLS", value: "SolidWorks · Fusion 360" },
-    { label: "ANALYSIS", value: "FEA · Thermal · MATLAB" },
-    { label: "STATUS", value: "Available for Internships" },
+    { label: "UNIVERSITY", value: "TU Eindhoven (2024–2027)" },
+    { label: "LOCATION", value: "Eindhoven Area, Netherlands" },
+    { label: "CURRENT ROLE", value: "Aerospace Subteam · Team Daedalus" },
+    { label: "CORE SKILLS", value: "Siemens NX · Carbon Fiber" },
   ],
 
   /**
    * Projects list.
    * - Set image: "assets/projects/your-render.png" to display your own render or photo.
-   *   Leave image: "" to use the built-in vector technical schematic (diagramType).
-   * - Valid diagramType values: "gearbox", "rover", "heatsink", "gripper".
-   * - Set isSample: false (or remove it) once you replace a starter project with real work.
+   *   Leave image: "" to use the built-in vector schematic (diagramType, see top of file).
+   * - The schematics are illustrative, not drawings of the actual hardware.
    */
   projects: [
     {
       id: "PRJ-01",
-      isSample: true,
-      title: "Compact 5:1 Planetary Gearbox",
-      category: "CAD & Design",
+      isSample: false,
+      title: "Lapyx 4 Drone — T-Tail Design & Manufacturing",
+      category: "Aerospace & Composites",
       year: "2026",
-      role: "Mechanical Design (Sample)",
+      role: "Mechanical Engineer · Team Daedalus",
       summary:
-        "Parametric single-stage planetary reducer sized for a high-torque actuator, balancing compact envelope, tooth contact stress, and serviceable bearing seats.",
+        "Designing and manufacturing the T-tail of the Lapyx 4 drone. The work is part of Team Daedalus's aerospace subteam in Eindhoven.",
       metrics: [
-        { label: "RATIO", value: "5.0 : 1" },
-        { label: "OUTER Ø", value: "68 mm" },
-        { label: "PEAK TORQUE", value: "18 N·m" },
+        { label: "TEAM", value: "Team Daedalus" },
+        { label: "SUBSYSTEM", value: "T-Tail" },
+        { label: "MATERIAL", value: "Carbon Fiber" },
       ],
-      tools: ["SolidWorks", "GD&T", "AGMA Gear Sizing", "3D Printing"],
+      tools: ["Siemens NX", "Carbon Fiber", "Aerospace Design", "Manufacturing"],
       challenge:
-        "Packaging a low-backlash 5:1 speed reduction inside a 70 mm outer diameter housing while maintaining a safety factor above 1.8 under stall torque.",
+        "A T-tail places the horizontal tailplane on top of the vertical stabilizer, so the fin has to carry the tailplane as well as its own loads. The design also has to be practical to manufacture and fit the rest of the Lapyx 4 airframe.",
       approach:
-        "Derived tooth counts to satisfy planetary coaxial assembly rules (sun, 3 planets, ring). Modeled the housing, carrier, and retaining features parametrically, applied bearing fits and shaft tolerances, and checked critical contact stresses with hand calculations and linear static FEA.",
+        "Working within the aerospace subteam on both sides of the task: designing the T-tail and manufacturing it. Siemens NX and carbon fiber are the core CAD and material skills behind the work.",
       outcome:
-        "Verified zero interference across full rotation in CAD motion study and prototyped a 1:1 PLA fit-check assembly to confirm bearing seating, fastener access, and smooth meshing. Replace this starter entry with your own CAD project details and renders.",
+        "Hands-on responsibility across the design and manufacturing of a drone subsystem, with the team's work continuing on the successor aircraft, Lapyx 5.",
       image: "",
-      diagramType: "gearbox",
+      diagramType: "ttail",
       links: [],
     },
     {
       id: "PRJ-02",
-      isSample: true,
-      title: "Autonomous Rover Chassis & Drivetrain",
-      category: "Mechatronics",
+      isSample: false,
+      title: "Lapyx 5 Next-Generation UAV",
+      category: "Aerospace & Composites",
       year: "2026",
-      role: "Chassis & Packaging Lead (Sample)",
+      role: "Mechanical Engineer · Team Daedalus",
       summary:
-        "Modular aluminum-extrusion and laser-cut plate rover frame designed to house dual geared DC drives, LiPo power, and an elevated LiDAR sensor mast.",
+        "Contributing to Lapyx 5, the successor to the Lapyx 4 drone, as a mechanical engineer on Team Daedalus's aerospace subteam.",
       metrics: [
-        { label: "MASS", value: "4.6 kg" },
-        { label: "PAYLOAD", value: "3.0 kg" },
-        { label: "CLEARANCE", value: "55 mm" },
+        { label: "PLATFORM", value: "Lapyx 5" },
+        { label: "SUBTEAM", value: "Aerospace" },
+        { label: "CAD", value: "Siemens NX" },
       ],
-      tools: ["Fusion 360", "Laser Cutting", "DFM / DFA", "Arduino"],
+      tools: ["Siemens NX", "Carbon Fiber", "Airframe Design", "Team Collaboration"],
       challenge:
-        "Supporting sensitive electronics and a 3 kg payload over uneven lab floors while keeping battery swaps, wiring routing, and wheel alignment simple during rapid testing.",
+        "Developing a successor means deciding what to carry over from Lapyx 4 and what to rework, while keeping design and manufacturing aligned across the subteam.",
       approach:
-        "Laid out motor mounts, electronics bay standoffs, and cable pass-throughs around off-the-shelf 2020 extrusions and 3 mm sheet plates. Isolated the sensor mast above the main deck to minimize vibration and maintain clear optical sightlines.",
+        "Contributing to Lapyx 5 within the aerospace subteam, bringing experience from designing and manufacturing the Lapyx 4 T-tail into the next aircraft.",
       outcome:
-        "Reduced part count with symmetric left/right motor brackets and produced flat-pattern DXFs ready for fabrication. Swap in your own robotics, team, or drivetrain build summary here.",
+        "Lapyx 5 follows Lapyx 4 as the next drone in the Lapyx line and is part of an ongoing role at Team Daedalus.",
       image: "",
-      diagramType: "rover",
+      diagramType: "uav",
       links: [],
     },
     {
       id: "PRJ-03",
-      isSample: true,
-      title: "Pin-Fin Heat Sink Thermal Study",
-      category: "Simulation & FEA",
-      year: "2025",
-      role: "Thermal Analysis (Sample)",
+      isSample: false,
+      title: "HERMES Drone Launching Mechanism",
+      category: "Mechanisms & Launch",
+      year: "2026",
+      role: "Mechanical Engineer · Team Daedalus",
       summary:
-        "Steady-state conjugate heat transfer and parametric sweep comparing staggered circular pin fins against straight plate fins under forced air cooling.",
+        "Working on the design and manufacturing of HERMES, the launching mechanism for Team Daedalus's drones.",
       metrics: [
-        { label: "HEAT LOAD", value: "45 W" },
-        { label: "ΔT DROP", value: "−14.2 °C" },
-        { label: "AIRFLOW", value: "3.2 m/s" },
+        { label: "SYSTEM", value: "HERMES" },
+        { label: "SUBTEAM", value: "Aerospace" },
+        { label: "FOCUS", value: "Launch Mech" },
       ],
-      tools: ["ANSYS Thermal", "MATLAB", "Heat Transfer", "Mesh Study"],
+      tools: ["Siemens NX", "Mechanical Design", "Prototyping", "Critical Thinking"],
       challenge:
-        "Lowering steady-state junction temperature on a compact power module without exceeding fan pressure-drop limits or doubling extruded aluminum mass.",
+        "A launching mechanism has to support the drone, guide it, and release it cleanly, so the mechanism and the aircraft need to be considered together.",
       approach:
-        "Built baseline plate-fin and staggered pin-fin geometries, applied convective boundary conditions at 25 °C ambient, and ran a mesh-independence check before sweeping fin pitch and height against thermal resistance and pumping power.",
+        "Working on HERMES within the aerospace subteam, alongside the Lapyx drones, so that launcher and airframe are developed in the same team.",
       outcome:
-        "Identified a staggered pin-fin arrangement achieving lower thermal resistance within the same base footprint and pressure budget. Replace with your own FEA, CFD, or MATLAB analysis results.",
+        "HERMES extends the work at Team Daedalus from airframe structures to mechanism design and is part of an ongoing role.",
       image: "",
-      diagramType: "heatsink",
+      diagramType: "launcher",
       links: [],
     },
     {
       id: "PRJ-04",
-      isSample: true,
-      title: "3-DOF Compliant Robotic Gripper",
-      category: "Manufacturing",
-      year: "2025",
-      role: "Prototyping & Testing (Sample)",
+      isSample: false,
+      title: "L-39NG Skyfox Landing Gear Internship",
+      category: "Aerospace Industry",
+      year: "2026",
+      role: "Mechanical Engineering Intern · AERO Vodochody",
       summary:
-        "Single-piece flexure-based jaw mechanism paired with a servo linkage, engineered for FDM printing without pivot pins or post-assembly lubrication.",
+        "Mechanical engineering internship in July–August 2026 at AERO Vodochody AEROSPACE a.s. in Odolena Voda, Czechia, working on the landing gear of the L-39NG Skyfox trainer aircraft.",
       metrics: [
-        { label: "GRIP SPAN", value: "0–52 mm" },
-        { label: "PRINT TIME", value: "2.4 hrs" },
-        { label: "PART COUNT", value: "4 parts" },
+        { label: "AIRCRAFT", value: "L-39NG Skyfox" },
+        { label: "SUBSYSTEM", value: "Landing Gear" },
+        { label: "LOCATION", value: "Czechia" },
       ],
-      tools: ["SolidWorks", "PETG / FDM", "Compliant Design", "Testing"],
+      tools: ["Aerospace Engineering", "Landing Gear", "Siemens NX", "Critical Thinking"],
       challenge:
-        "Eliminating loose multi-pin fasteners and assembly drift in a lightweight educational gripper while keeping bending strain below material fatigue limits.",
+        "Landing gear carries the aircraft on the ground and through every landing, which makes it a demanding mechanical subsystem on a trainer aircraft.",
       approach:
-        "Sized thin living-hinge flexures using beam-bending estimates and oriented print layers perpendicular to bending axes. Iterated jaw pad geometry across three print revisions to improve pinch repeatability on cylindrical parts.",
+        "Joined AERO Vodochody AEROSPACE a.s. as a mechanical engineering intern for July and August 2026, working on the landing gear of the L-39NG Skyfox.",
       outcome:
-        "Consolidated a multi-link assembly into four printable parts that assemble in under five minutes. Replace with your own machining, 3D printing, or workshop fabrication project.",
+        "Two months of industry experience on a trainer aircraft at an aerospace manufacturer, complementing drone work at Team Daedalus. Technical details of the internship work are not published here.",
       image: "",
-      diagramType: "gripper",
+      diagramType: "landinggear",
       links: [],
     },
   ],
@@ -148,77 +146,119 @@ window.PORTFOLIO_DATA = {
   skillGroups: [
     {
       code: "01",
-      title: "CAD & 3D Modeling",
+      title: "CAD & Mechanical Design",
       items: [
-        "SolidWorks",
-        "Fusion 360",
-        "Technical Drawings",
-        "GD&T",
-        "Assembly Design",
+        "Siemens NX",
+        "Aerospace Structures",
+        "Mechanism Design",
+        "Technical Problem Solving",
       ],
     },
     {
       code: "02",
-      title: "Simulation & Analysis",
+      title: "Materials & Manufacturing",
       items: [
-        "FEA / ANSYS",
-        "Thermal & Fluid Basics",
-        "MATLAB / Simulink",
-        "Mechanics of Materials",
+        "Carbon Fiber",
+        "Composite Manufacturing",
+        "T-Tail Fabrication",
+        "Hands-On Prototyping",
       ],
     },
     {
       code: "03",
-      title: "Manufacturing & Prototyping",
+      title: "Aerospace Systems",
       items: [
-        "3D Printing / FDM & SLA",
-        "CNC & Machining Basics",
-        "Laser Cutting",
-        "DFM / DFA",
+        "UAV Airframes (Lapyx 4 & 5)",
+        "Launch Mechanisms (HERMES)",
+        "Aircraft Landing Gear (L-39NG)",
       ],
     },
     {
       code: "04",
-      title: "Programming & Tools",
+      title: "Leadership & Collaboration",
       items: [
-        "Python",
-        "C / C++",
-        "Arduino & Sensors",
-        "Git & GitHub",
+        "Critical Thinking",
+        "Multidisciplinary Teams",
+        "International Event Organisation",
+        "Co-Founding & Operations",
       ],
     },
   ],
 
   timeline: [
     {
-      period: "2023 — Present",
+      period: "April 2026 — Present",
+      type: "Experience",
+      title: "Mechanical Engineer — Aerospace Subteam",
+      organization: "Team Daedalus · Eindhoven, North Brabant, Netherlands",
+      highlights: [
+        "Designing and manufacturing the T-tail of the Lapyx 4 drone.",
+        "Working on its successor, Lapyx 5, and on the HERMES launching mechanism.",
+      ],
+    },
+    {
+      period: "July 2026 — August 2026",
+      type: "Experience",
+      title: "Mechanical Engineering Intern",
+      organization: "AERO Vodochody AEROSPACE a.s. · Odolena Voda, Central Bohemia, Czechia",
+      highlights: [
+        "Worked on the landing gear of the L-39NG Skyfox trainer aircraft.",
+      ],
+    },
+    {
+      period: "September 2024 — June 2027",
       type: "Education",
-      title: "B.Sc. in Mechanical Engineering",
-      organization: "Your University Name (Placeholder)",
+      title: "Bachelor of Science, Mechanical Engineering",
+      organization: "Eindhoven University of Technology (TU/e)",
       highlights: [
-        "Relevant coursework: Mechanics of Materials, Thermodynamics, Machine Design, Fluid Mechanics, and Control Systems.",
-        "Update with your expected graduation year, specialization track, or notable GPA/honors.",
+        "B.Sc. programme in Mechanical Engineering, based in the Eindhoven area.",
       ],
     },
     {
-      period: "2025 — 2026",
-      type: "Experience",
-      title: "Student Engineering Team / Lab Project",
-      organization: "Team or Department Name (Placeholder)",
+      period: "September 2023 — January 2025",
+      type: "Leadership",
+      title: "Co-Founder",
+      organization: "International Secondary School Chess League (ISSCL) · Bratislava, Slovakia",
       highlights: [
-        "Collaborated on CAD packaging, subsystem tolerance checks, and rapid prototype iteration.",
-        "Prepared drawings, BOMs, and test notes for weekly design reviews.",
+        "Co-founded a league with over 12 participating international schools from 5 continents.",
+        "Hundreds of competitors played thousands of games in online chess tournaments.",
+        "Promoted cooperation and understanding across cultures and a passion for chess through casual and competitive play.",
       ],
     },
     {
-      period: "2024",
-      type: "Experience",
-      title: "Workshop / Teaching Assistant or Internship",
-      organization: "Organization Name (Placeholder)",
+      period: "September 2023 — January 2024",
+      type: "Leadership",
+      title: "Event Coordinator and Organiser",
+      organization: "Model Economic Forum (mEF) · Bratislava, Slovakia",
       highlights: [
-        "Supported fabrication setup, 3D printing workflows, and hands-on lab troubleshooting.",
-        "Replace this entry with any part-time job, lab role, internship, or certification.",
+        "Helped plan and run a two-day conference combining the World Economic Forum and Model United Nations formats, with participants from three international schools.",
+        "Oversaw logistics and coordinated with participants.",
+        "Policy negotiations covered the role of AI in economic development and the challenges facing the Visegrád Group.",
+        "The programme included talks from experienced professionals, including the Director of the European Labor Authority.",
       ],
+    },
+    {
+      period: "September 2022 — June 2024",
+      type: "Education",
+      title: "International Baccalaureate (IB)",
+      organization: "Nord Anglia Education",
+      highlights: [
+        "Upper-secondary studies in the International Baccalaureate programme.",
+      ],
+    },
+    {
+      period: "September 2020 — June 2022",
+      type: "Education",
+      title: "International General Certificate of Secondary Education (IGCSE)",
+      organization: "St George's International School, Luxembourg ASBL",
+      highlights: ["IGCSE studies in Luxembourg."],
+    },
+    {
+      period: "September 2017 — June 2020",
+      type: "Education",
+      title: "Secondary Education",
+      organization: "The British School of Milan – Sir James Henderson School",
+      highlights: ["Attended secondary school in Milan."],
     },
   ],
 };

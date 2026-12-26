@@ -93,6 +93,35 @@
     return pts.join(" ");
   }
 
+  function schematicCaptions(left, right) {
+    // Right caption stops short of the corner crosshair drawn by schematicGridBg().
+    return (
+      '<g font-family="JetBrains Mono, monospace" font-size="9">' +
+      '<text x="24" y="284" fill="var(--schematic-stroke)" fill-opacity="0.7">' + escapeHtml(left) + "</text>" +
+      '<text x="440" y="284" text-anchor="end" fill="var(--schematic-accent)">' + escapeHtml(right) + "</text>" +
+      "</g>"
+    );
+  }
+
+  // Diagonal weave lines clipped to a four-sided panel.
+  // Corners: root leading/trailing edge, then tip leading/trailing edge.
+  function renderWeaveHatch(rootLe, rootTe, tipLe, tipTe) {
+    function point(u, v) {
+      var x = (1 - v) * (rootLe[0] + u * (rootTe[0] - rootLe[0])) + v * (tipLe[0] + u * (tipTe[0] - tipLe[0]));
+      var y = (1 - v) * (rootLe[1] + u * (rootTe[1] - rootLe[1])) + v * (tipLe[1] + u * (tipTe[1] - tipLe[1]));
+      return x.toFixed(1) + " " + y.toFixed(1);
+    }
+    var d = "";
+    for (var i = -9; i < 10; i++) {
+      var c = i / 10;
+      var v0 = Math.max(0, -c);
+      var v1 = Math.min(1, 1 - c);
+      d += "M" + point(c + v0, v0) + "L" + point(c + v1, v1);
+      d += "M" + point(1 - c - v0, v0) + "L" + point(1 - c - v1, v1);
+    }
+    return '<path d="' + d + '" fill="none" stroke="var(--schematic-accent)" stroke-opacity="0.22" stroke-width="0.8"/>';
+  }
+
   function renderSchematicSVG(type, label) {
     var title = escapeHtml(label || "Technical schematic");
     var grid = schematicGridBg();
@@ -200,6 +229,99 @@
         '<text x="24" y="284" fill="var(--schematic-stroke)" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="9">THERMAL CROSS-SECTION</text>' +
         '<text x="456" y="284" text-anchor="end" fill="var(--schematic-accent)" font-family="JetBrains Mono, monospace" font-size="9">v = 3.2 m/s</text>' +
         '<text x="198" y="262" fill="var(--schematic-stroke)" fill-opacity="0.7" font-family="JetBrains Mono, monospace" font-size="10">ΔT = −14.2 °C</text>';
+    } else if (type === "ttail") {
+      body =
+        // Tail boom & centerline
+        '<path d="M64 232 L340 236 Q354 242 340 248 L64 256 Z" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="2" stroke-linejoin="round"/>' +
+        '<line x1="44" y1="243" x2="420" y2="243" stroke="var(--schematic-stroke)" stroke-opacity="0.4" stroke-dasharray="10 5 2 5" stroke-width="1"/>' +
+        // Swept vertical stabilizer with weave hatch
+        '<polygon points="150,233 312,235 368,92 276,92" fill="var(--schematic-accent-fill)"/>' +
+        renderWeaveHatch([150, 233], [312, 235], [276, 92], [368, 92]) +
+        '<polygon points="150,233 312,235 368,92 276,92" fill="none" stroke="var(--schematic-accent)" stroke-width="2" stroke-linejoin="round"/>' +
+        // Internal spars & ribs
+        '<path d="M191 233 L299 92 M247 234 L331 92 M181 198 L326 200 M212 163 L340 164" fill="none" stroke="var(--schematic-stroke)" stroke-opacity="0.65" stroke-dasharray="5 4" stroke-width="1.2"/>' +
+        // Top-mounted horizontal tailplane (oblique view)
+        '<polygon points="272,92 334,56 406,56 376,92 322,128 250,128" fill="var(--schematic-bg)"/>' +
+        '<polygon points="272,92 334,56 406,56 376,92 322,128 250,128" fill="var(--schematic-warm-fill)" stroke="var(--schematic-warm)" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M352 56 L298 92 L268 128 M384 56 L345 92 L300 128 M303 74 L391 74 M261 110 L349 110" fill="none" stroke="var(--schematic-warm)" stroke-opacity="0.7" stroke-dasharray="5 4" stroke-width="1.1"/>' +
+        '<line x1="264" y1="92" x2="388" y2="92" stroke="var(--schematic-stroke)" stroke-opacity="0.6" stroke-width="1.2"/>' +
+        schematicCaptions("T-TAIL EMPENNAGE", "LAPYX 4 · CFRP");
+    } else if (type === "uav") {
+      body =
+        // Tapered wings
+        '<g fill="var(--schematic-accent-fill)" stroke="var(--schematic-accent)" stroke-width="2" stroke-linejoin="round">' +
+        '<polygon points="255,102 420,132 420,154 252,150"/>' +
+        '<polygon points="225,102 60,132 60,154 228,150"/>' +
+        '</g>' +
+        // Wing spars & ribs
+        '<path d="M255 116 L420 139 M225 116 L60 139 M290 108 V151 M325 115 V152 M360 121 V153 M392 127 V153 M190 108 V151 M155 115 V152 M120 121 V153 M88 127 V153" fill="none" stroke="var(--schematic-stroke)" stroke-opacity="0.6" stroke-dasharray="5 4" stroke-width="1.1"/>' +
+        // Fuselage
+        '<path d="M240 40 C254 52 257 76 256 100 L251 170 L245 250 L235 250 L229 170 L224 100 C223 76 226 52 240 40 Z" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M227 76 H253 M225 102 H255 M228 150 H252 M231 194 H249" fill="none" stroke="var(--schematic-stroke)" stroke-opacity="0.45" stroke-width="1"/>' +
+        // T-tail horizontal stabilizer
+        '<polygon points="240,222 308,234 308,248 240,250 172,248 172,234" fill="var(--schematic-bg)"/>' +
+        '<polygon points="240,222 308,234 308,248 240,250 172,248 172,234" fill="var(--schematic-warm-fill)" stroke="var(--schematic-warm)" stroke-width="2" stroke-linejoin="round"/>' +
+        '<path d="M172 243 L240 241 L308 243 M206 228 V249 M274 228 V249" fill="none" stroke="var(--schematic-warm)" stroke-opacity="0.7" stroke-dasharray="4 3" stroke-width="1"/>' +
+        // Longitudinal centerline
+        '<line x1="240" y1="26" x2="240" y2="266" stroke="var(--schematic-stroke)" stroke-opacity="0.5" stroke-dasharray="10 5 2 5" stroke-width="1"/>' +
+        schematicCaptions("UAV PLANFORM", "LAPYX 5");
+    } else if (type === "launcher") {
+      body =
+        // Ground datum
+        '<line x1="48" y1="246" x2="432" y2="246" stroke="var(--schematic-stroke)" stroke-opacity="0.45" stroke-width="1.5"/>' +
+        '<line x1="48" y1="252" x2="432" y2="252" stroke="var(--schematic-stroke)" stroke-opacity="0.2" stroke-dasharray="6 6" stroke-width="1"/>' +
+        // Truss support frame
+        '<path d="M106 234 H346 M132 196 V234 M197 165 V234 M263 134 V234 M328 104 V234 M132 234 L197 165 M197 234 L263 134 M263 234 L328 104" fill="none" stroke="var(--schematic-stroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M118 234 L112 246 H128 L122 234 M330 234 L324 246 H340 L334 234" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.6" stroke-linejoin="round"/>' +
+        // Inclined rail, carriage shuttle, and airframe outline share the rail axis
+        '<g transform="translate(90 216) rotate(-25.24)">' +
+        '<rect x="0" y="-5" width="310" height="10" rx="2" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="2"/>' +
+        '<line x1="8" y1="0" x2="302" y2="0" stroke="var(--schematic-stroke)" stroke-opacity="0.4" stroke-dasharray="12 4" stroke-width="1"/>' +
+        '<rect x="302" y="-11" width="8" height="16" rx="1" fill="var(--schematic-stroke)"/>' +
+        '<rect x="120" y="-17" width="52" height="12" rx="2" fill="var(--schematic-warm-fill)" stroke="var(--schematic-warm)" stroke-width="1.8"/>' +
+        '<path d="M130 -17 V-27 M162 -17 V-27" stroke="var(--schematic-warm)" stroke-width="2"/>' +
+        '<path d="M88 -33 L176 -39 Q196 -36 200 -32 Q194 -27 176 -27 L88 -30 Z" fill="var(--schematic-accent-fill)" stroke="var(--schematic-accent)" stroke-width="1.6" stroke-linejoin="round"/>' +
+        '<path d="M102 -34 L90 -52 M82 -52 H102" fill="none" stroke="var(--schematic-accent)" stroke-width="1.8" stroke-linecap="round"/>' +
+        // Travel direction along the rail
+        '<path d="M212 -20 H282 M275 -25 L282 -20 L275 -15" fill="none" stroke="var(--schematic-accent)" stroke-width="1.4" stroke-linecap="round"/>' +
+        '</g>' +
+        // Launch trajectory
+        '<path d="M378 74 Q408 58 440 52" fill="none" stroke="var(--schematic-accent)" stroke-dasharray="6 4" stroke-width="1.6"/>' +
+        '<path d="M433 48 L441 52 L435 58" fill="none" stroke="var(--schematic-accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+        schematicCaptions("LAUNCH SYSTEM", "HERMES");
+    } else if (type === "landinggear") {
+      body =
+        // Ground datum
+        '<line x1="96" y1="254" x2="384" y2="254" stroke="var(--schematic-stroke)" stroke-opacity="0.45" stroke-width="1.5"/>' +
+        '<line x1="96" y1="260" x2="384" y2="260" stroke="var(--schematic-stroke)" stroke-opacity="0.2" stroke-dasharray="6 6" stroke-width="1"/>' +
+        // Wheel & tire
+        '<circle cx="240" cy="214" r="40" fill="var(--schematic-accent-fill)" stroke="var(--schematic-accent)" stroke-width="2.2"/>' +
+        '<circle cx="240" cy="214" r="24" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.8"/>' +
+        '<circle cx="240" cy="214" r="17" fill="none" stroke="var(--schematic-stroke)" stroke-opacity="0.5" stroke-dasharray="4 3" stroke-width="1.2"/>' +
+        // Upper attachment mount
+        '<path d="M136 42 H292 V54 H136 Z" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="2"/>' +
+        '<path d="M222 54 H258 L254 72 H226 Z" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.8" stroke-linejoin="round"/>' +
+        // Diagonal drag brace
+        '<path d="M156 58 L228 132" stroke="var(--schematic-stroke)" stroke-width="7" stroke-linecap="round"/>' +
+        '<path d="M156 58 L228 132" stroke="var(--schematic-bg)" stroke-width="3.5" stroke-linecap="round"/>' +
+        '<g fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.6">' +
+        '<circle cx="156" cy="58" r="5"/><circle cx="192" cy="95" r="5"/>' +
+        '</g>' +
+        // Piston, then main strut cylinder
+        '<rect x="233" y="146" width="14" height="68" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.8"/>' +
+        '<rect x="225" y="72" width="30" height="76" rx="2" fill="var(--schematic-bg)"/>' +
+        '<rect x="225" y="72" width="30" height="76" rx="2" fill="var(--schematic-accent-fill)" stroke="var(--schematic-accent)" stroke-width="2"/>' +
+        '<rect x="221" y="126" width="38" height="12" rx="2" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.8"/>' +
+        // Torque scissor links
+        '<path d="M257 134 L290 158 L247 182" fill="none" stroke="var(--schematic-warm)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<g fill="var(--schematic-bg)" stroke="var(--schematic-warm)" stroke-width="1.6">' +
+        '<circle cx="257" cy="134" r="4"/><circle cx="290" cy="158" r="4.5"/><circle cx="247" cy="182" r="4"/>' +
+        '</g>' +
+        // Axle & strut centerline
+        '<circle cx="240" cy="214" r="9" fill="var(--schematic-bg)" stroke="var(--schematic-stroke)" stroke-width="1.8"/>' +
+        '<circle cx="240" cy="214" r="3.5" fill="var(--schematic-warm)"/>' +
+        '<line x1="240" y1="30" x2="240" y2="266" stroke="var(--schematic-stroke)" stroke-opacity="0.4" stroke-dasharray="10 5 2 5" stroke-width="1"/>' +
+        schematicCaptions("LANDING GEAR ASSY", "L-39NG SKYFOX");
     } else {
       // Compliant gripper schematic
       body =
