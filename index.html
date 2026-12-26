@@ -45,7 +45,8 @@
       <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#background">Background</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -94,7 +95,8 @@
       <nav class="container mobile-nav-inner" aria-label="Mobile navigation">
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a href="#background">Background</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#contact">Contact</a>
         <a class="btn btn-outline cv-link-btn mobile-cv-btn" id="mobile-cv-btn" href="#background">Background &amp; CV</a>
       </nav>
@@ -202,7 +204,22 @@
             <span>Download CV (PDF)</span>
           </a>
         </div>
-        <ol class="timeline" id="timeline-list"></ol>
+        <div class="timelines-grid">
+          <div class="timeline-group" id="experience">
+            <div class="timeline-group-header">
+              <h3 class="timeline-group-title">Experience</h3>
+              <span class="mono-label" id="experience-count"></span>
+            </div>
+            <ol class="timeline" id="experience-timeline"></ol>
+          </div>
+          <div class="timeline-group" id="education">
+            <div class="timeline-group-header">
+              <h3 class="timeline-group-title">Education</h3>
+              <span class="mono-label" id="education-count"></span>
+            </div>
+            <ol class="timeline" id="education-timeline"></ol>
+          </div>
+        </div>
       </div>
     </section>
 

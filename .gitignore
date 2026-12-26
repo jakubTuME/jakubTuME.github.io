@@ -16,3 +16,6 @@ ehthumbs.db
 
 # Local source exports (do not publish)
 linkedinprofile.pdf
+
+# Project-local agent files
+.claude/

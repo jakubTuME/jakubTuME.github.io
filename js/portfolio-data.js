@@ -4,9 +4,9 @@
  * This file uses a classic window global (instead of ES modules or fetch)
  * so you can double-click index.html directly in your browser over file://.
  *
- * Valid diagramType values for projects without an image:
- *   "ttail", "uav", "launcher", "landinggear"
- *   (also available: "gearbox", "rover", "heatsink", "gripper")
+ * Leaving a project's image as "" renders a clean text-first card. To show a
+ * real photo or render, drop the file into assets/projects/ and set
+ * image: "assets/projects/your-render.png".
  */
 window.PORTFOLIO_DATA = {
   profile: {
@@ -36,9 +36,9 @@ window.PORTFOLIO_DATA = {
 
   /**
    * Projects list.
-   * - Set image: "assets/projects/your-render.png" to display your own render or photo.
-   *   Leave image: "" to use the built-in vector schematic (diagramType, see top of file).
-   * - The schematics are illustrative, not drawings of the actual hardware.
+   * - Leave image: "" for a clean text-first project card (no visual slot).
+   * - To add a real photo or render, drop it into assets/projects/ and
+   *   reference it via image: "assets/projects/your-render.png".
    */
   projects: [
     {
@@ -63,7 +63,6 @@ window.PORTFOLIO_DATA = {
       outcome:
         "Hands-on responsibility across the design and manufacturing of a drone subsystem, with the team's work continuing on the successor aircraft, Lapyx 5.",
       image: "",
-      diagramType: "ttail",
       links: [],
     },
     {
@@ -88,7 +87,6 @@ window.PORTFOLIO_DATA = {
       outcome:
         "Lapyx 5 follows Lapyx 4 as the next drone in the Lapyx line and is part of an ongoing role at Team Daedalus.",
       image: "",
-      diagramType: "uav",
       links: [],
     },
     {
@@ -113,7 +111,6 @@ window.PORTFOLIO_DATA = {
       outcome:
         "HERMES extends the work at Team Daedalus from airframe structures to mechanism design and is part of an ongoing role.",
       image: "",
-      diagramType: "launcher",
       links: [],
     },
     {
@@ -138,7 +135,6 @@ window.PORTFOLIO_DATA = {
       outcome:
         "Two months of industry experience on a trainer aircraft at an aerospace manufacturer, complementing drone work at Team Daedalus. Technical details of the internship work are not published here.",
       image: "",
-      diagramType: "landinggear",
       links: [],
     },
   ],
@@ -185,7 +181,7 @@ window.PORTFOLIO_DATA = {
     },
   ],
 
-  timeline: [
+  experience: [
     {
       period: "April 2026 — Present",
       type: "Experience",
@@ -203,15 +199,6 @@ window.PORTFOLIO_DATA = {
       organization: "AERO Vodochody AEROSPACE a.s. · Odolena Voda, Central Bohemia, Czechia",
       highlights: [
         "Worked on the landing gear of the L-39NG Skyfox trainer aircraft.",
-      ],
-    },
-    {
-      period: "September 2024 — June 2027",
-      type: "Education",
-      title: "Bachelor of Science, Mechanical Engineering",
-      organization: "Eindhoven University of Technology (TU/e)",
-      highlights: [
-        "B.Sc. programme in Mechanical Engineering, based in the Eindhoven area.",
       ],
     },
     {
@@ -237,13 +224,25 @@ window.PORTFOLIO_DATA = {
         "The programme included talks from experienced professionals, including the Director of the European Labor Authority.",
       ],
     },
+  ],
+
+  education: [
+    {
+      period: "September 2024 — June 2027",
+      type: "Education",
+      title: "Bachelor of Science, Mechanical Engineering",
+      organization: "Eindhoven University of Technology (TU/e)",
+      highlights: [
+        "B.Sc. programme in Mechanical Engineering, based in the Eindhoven area.",
+      ],
+    },
     {
       period: "September 2022 — June 2024",
       type: "Education",
       title: "International Baccalaureate (IB)",
-      organization: "Nord Anglia Education",
+      organization: "The British International School of Bratislava",
       highlights: [
-        "Upper-secondary studies in the International Baccalaureate programme.",
+        "International Baccalaureate (IB) programme in Bratislava, Slovakia (Nord Anglia Education).",
       ],
     },
     {
